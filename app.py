@@ -124,7 +124,7 @@ def style_gap(df):
     show['High Gap']=np.where(show['MF Shortfall to RMT+OE']>10,'HIGH','')
     ordered=['CPS','Manifold','RMT Target','RMT + OE','Well Capacity','Agreed Target','MF Capacity','MF Injection Rate','CPS Capacity','CPS Injection Rate','High Gap','Well Constraint to RMT+OE','MF Shortfall to Agreed','MF Shortfall to RMT+OE','CPS Shortfall to Agreed','CPS Shortfall to RMT+OE']
     show=show[ordered]
-    return show.style.format({c:'{:,.1f}' for c in show.select_dtypes('number').columns},na_rep='N/A').background_gradient(subset=['MF Shortfall to Agreed','MF Shortfall to RMT+OE','CPS Shortfall to Agreed','CPS Shortfall to RMT+OE'],cmap='YlOrBr').background_gradient(subset=['Well Constraint to RMT+OE'],cmap='OrRd_r')
+    return show.style.format({c:'{:,.1f}' for c in show.select_dtypes('number').columns},na_rep='N/A').apply(lambda col: ['background-color: #f9d8a6' if pd.notna(v) and v>10 else ('background-color: #e5f1dc' if pd.notna(v) else '') for v in col], subset=['MF Shortfall to Agreed','MF Shortfall to RMT+OE','CPS Shortfall to Agreed','CPS Shortfall to RMT+OE']).apply(lambda col: ['background-color: #f3c2a6' if pd.notna(v) and v < -10 else '' for v in col], subset=['Well Constraint to RMT+OE'])
 
 def download_excel(tables,name):
     b=io.BytesIO()
